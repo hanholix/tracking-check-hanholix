@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ค้นหา Tracking</title>
+</head>
+<body style="font-family:Arial; text-align:center; margin-top:100px;">
+
+<h2>ค้นหาเลข Tracking</h2>
+
+<input type="text" id="phone" placeholder="กรอกเบอร์โทร">
+<button onclick="searchTracking()">ค้นหา</button>
+
+<p id="result"></p>
+
+<script>
+const apiURL = "https://script.google.com/macros/s/AKfycbx_yNb7cSajercduZNAzRi2rb--AweJkG8S1yCfd7csNwJ9x4F-6jo9PAVZhkeABisHdA/exec";
+
+async function searchTracking() {
+  const phone = document.getElementById("phone").value.trim();
+  const response = await fetch(apiURL);
+  const data = await response.json();
+
+  const found = data.find(item => item.phone == phone);
+
+  if (found) {
+    document.getElementById("result").innerText = "เลข Tracking: " + found.tracking;
+  } else {
+    document.getElementById("result").innerText = "ไม่พบข้อมูล";
+  }
+}
+</script>
+
+</body>
+</html>
